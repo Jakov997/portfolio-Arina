@@ -1,0 +1,209 @@
+@use '../abstracts' as *;
+
+.contact {
+  padding-bottom: 56px;
+
+  @include mq(md) {
+    padding-bottom: 72px;
+  }
+
+  @include mq(lg) {
+    padding-bottom: 96px;
+  }
+
+  &__card {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-areas:
+      'head'
+      'form'
+      'info';
+    gap: 24px;
+    padding: 28px 20px;
+    border-radius: 32px;
+    background: color('lime');
+
+    @include mq(md) {
+      grid-template-areas:
+        'head'
+        'info'
+        'form';
+      gap: 28px;
+      padding: 44px;
+      border-radius: 40px;
+    }
+
+    @include mq(lg) {
+      grid-template-columns: minmax(0, 1fr) 540px;
+      grid-template-rows: 1fr auto;
+      grid-template-areas:
+        'head form'
+        'info form';
+      column-gap: 64px;
+      row-gap: 48px;
+      align-items: center;
+      min-height: 704px;
+      padding: 64px;
+      border-radius: 48px;
+    }
+  }
+
+  &__ripple {
+    @include ripple(400px, rgba(34, 38, 29, .1));
+    right: -200px;
+    top: -180px;
+
+    @include mq(md) {
+      width: 520px;
+      height: 520px;
+      right: -220px;
+      top: -220px;
+    }
+
+    @include mq(lg) {
+      width: 640px;
+      height: 640px;
+      right: auto;
+      top: auto;
+      left: -240px;
+      bottom: -300px;
+    }
+  }
+
+  &__head {
+    grid-area: head;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    @include mq(md) {
+      gap: 16px;
+    }
+
+    @include mq(lg) {
+      align-self: start;
+      gap: 22px;
+    }
+  }
+
+  &__title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1.02;
+    letter-spacing: -.6px;
+
+    @include mq(md) {
+      font-size: 56px;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    @include mq(lg) {
+      font-size: 72px;
+      letter-spacing: -1.5px;
+    }
+  }
+
+  &__lead {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #2E3226;
+
+    @include mq(md) {
+      max-width: 520px;
+      font-size: 16px;
+    }
+
+    @include mq(lg) {
+      max-width: 460px;
+      font-size: 18px;
+    }
+  }
+
+  &__info {
+    grid-area: info;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    @include mq(md) {
+      flex-direction: row;
+      gap: 24px;
+    }
+
+    @include mq(lg) {
+      align-self: end;
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+
+  &__note {
+    display: none;
+
+    @include mq(lg) {
+      display: block;
+      padding-top: 4px;
+      font-size: 14px;
+      color: #3E3F1E;
+    }
+  }
+
+  .form {
+    grid-area: form;
+  }
+}
+
+.contact-link {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  color: color('ink');
+  text-decoration: none;
+
+  @include mq(lg) {
+    gap: 14px;
+    font-size: 17px;
+  }
+
+  &__icon {
+    @include circle(44px);
+    @include flex-center;
+    background: color('ink');
+    color: color('lime');
+    transition: transform .2s $ease;
+
+    .icon {
+      width: 17px;
+      height: 17px;
+    }
+
+    @include mq(md) {
+      width: 42px;
+      height: 42px;
+    }
+
+    @include mq(lg) {
+      width: 44px;
+      height: 44px;
+
+      .icon {
+        width: 18px;
+        height: 18px;
+      }
+    }
+  }
+
+  @include hover {
+    .contact-link__icon {
+      transform: scale(1.06);
+    }
+  }
+}

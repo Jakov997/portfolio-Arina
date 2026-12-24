@@ -1,0 +1,201 @@
+@use '../abstracts' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-top: 16px;
+  pointer-events: none; // клики проходят сквозь прозрачную зону вокруг "пилюли"
+
+  @include mq(md) {
+    padding-top: 24px;
+  }
+
+  @include mq(lg) {
+    padding-top: 28px;
+  }
+
+  &__bar {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    padding: 0 8px 0 10px;
+    background: rgba(251, 249, 244, .88);
+    border: 1px solid color('line');
+    border-radius: var(--radius-pill);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: box-shadow .3s $ease;
+
+    .is-scrolled & {
+      box-shadow: 0 10px 30px rgba(34, 38, 29, .08);
+    }
+
+    @include mq(md) {
+      height: 64px;
+      padding: 0 8px 0 12px;
+      background: rgba(251, 249, 244, .85);
+    }
+
+    @include mq(lg) {
+      height: 72px;
+      padding: 0 12px 0 16px;
+      background: rgba(251, 249, 244, .8);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__wa {
+    display: none;
+
+    @include mq(lg) {
+      display: inline-flex;
+    }
+  }
+
+  &__cta {
+    display: none;
+
+    @include mq(md) {
+      display: inline-flex;
+      height: 46px;
+      padding-inline: 20px;
+      font-size: 15px;
+    }
+
+    @include mq(lg) {
+      height: 48px;
+      padding-inline: 24px;
+      font-size: 16px;
+    }
+  }
+
+  &__burger {
+    @include circle(44px);
+    background: color('ink');
+    color: color('ivory');
+
+    .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    @include mq(md) {
+      @include circle(46px);
+      background: color('paper');
+      color: color('ink');
+      border: 1px solid color('line-2');
+
+      .icon {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    @include mq(lg) {
+      display: none;
+    }
+  }
+}
+
+// ---------- Logo ----------
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: color('ink');
+
+  @include mq(lg) {
+    gap: 12px;
+  }
+
+  &__mark {
+    @include circle(40px);
+    @include flex-center;
+    background: color('ink');
+    color: color('lime');
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 18px;
+
+    @include mq(md) {
+      width: 42px;
+      height: 42px;
+      font-size: 19px;
+    }
+
+    @include mq(lg) {
+      width: 44px;
+      height: 44px;
+      font-size: 20px;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  &__name {
+    font-size: 15px;
+    font-weight: 600;
+
+    @include mq(md) {
+      font-size: 16px;
+    }
+  }
+
+  &__role {
+    display: none;
+    font-size: 13px;
+    color: color('text-soft');
+
+    @include mq(lg) {
+      display: block;
+    }
+  }
+
+  &--inverse {
+    color: color('ivory');
+
+    .logo__mark {
+      background: color('lime');
+      color: color('ink');
+    }
+  }
+}
+
+// ---------- Desktop nav ----------
+.nav {
+  display: none;
+
+  @include mq(lg) {
+    display: block;
+  }
+
+  &__list {
+    display: flex;
+    gap: 36px;
+  }
+
+  &__link {
+    font-size: 16px;
+    color: #3E4235;
+    text-decoration: none;
+    transition: color .2s;
+
+    @include hover {
+      color: color('ink');
+    }
+  }
+}

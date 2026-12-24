@@ -1,0 +1,60 @@
+// =========================================================
+// Design tokens
+// Все цвета, шрифты и брейкпоинты проекта — меняются здесь.
+// =========================================================
+@use 'sass:map';
+
+// Colors
+$colors: (
+  'ivory':        #F5F1E8, // основной фон
+  'paper':        #FBF9F4, // карточки
+  'ink':          #22261D, // текст, тёмные кнопки
+  'olive':        #2F3527, // тёмные секции
+  'olive-2':      #3A4230, // карточка на тёмном фоне
+  'olive-line':   #4A5240,
+  'olive-border': #5A6250,
+  'olive-muted':  #B7BDA4,
+  'olive-text':   #C9CDBB,
+  'lime':         #E1DD78, // акцент
+  'lime-hover':   #D3CF66,
+  'sage':         #C9D1B4,
+  'sage-soft':    #E6EAD9,
+  'peach':        #EFE3D2,
+  'line':         #E2DCCD,
+  'line-2':       #DCD5C3,
+  'text-muted':   #4F5445,
+  'text-soft':    #5B6150,
+  'accent':       #4B5A2E, // курсив в заголовках
+  'quote':        #8A9170,
+  'star':         #B8912A,
+  'error':        #A3261E,
+);
+
+@function color($name) {
+  @if not map.has-key($colors, $name) {
+    @error 'Unknown color `#{$name}`';
+  }
+  @return var(--c-#{$name});
+}
+
+// Typography
+$font-sans:  'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+// Breakpoints (mobile-first): макеты 390 / 768 / 1440
+$breakpoints: (
+  'md': 768px,
+  'lg': 1200px,
+);
+
+// Layout
+$container-max: 1256px;
+$gutter: (
+  'sm': 20px,
+  'md': 40px,
+  'lg': 92px,
+);
+$header-offset: 100px; // высота sticky-шапки для якорей
+
+// Motion
+$ease: cubic-bezier(.25, .8, .25, 1);

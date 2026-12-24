@@ -1,0 +1,83 @@
+@use '../abstracts' as *;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: $header-offset;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: color('ink');
+  background-color: color('ivory');
+  overflow-x: clip;
+
+  &.is-locked {
+    overflow: hidden;
+  }
+}
+
+h1,
+h2,
+h3,
+p {
+  text-wrap: pretty;
+}
+
+em {
+  font-style: italic;
+}
+
+:focus-visible {
+  outline: 2px solid color('ink');
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: color('lime');
+  color: color('ink');
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: color('ink');
+  color: color('ivory');
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform .2s $ease;
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,35 @@
+// =========================================================
+// Лендинг психолога — точка входа
+// Сборка: npm run build:css → assets/css/style.min.css
+// =========================================================
+
+// Vendor
+@use 'vendor/swiper';
+@use 'vendor/swiper-fade';
+
+// Base
+@use 'base/root';
+@use 'base/reset';
+@use 'base/base';
+
+// Components (generic — before layout/sections so they can be overridden)
+@use 'components/buttons';
+@use 'components/ui';
+@use 'components/form';
+
+// Layout
+@use 'layout/common';
+@use 'layout/header';
+@use 'layout/mobile-menu';
+@use 'layout/footer';
+
+// Sections
+@use 'sections/hero';
+@use 'sections/requests';
+@use 'sections/recognize';
+@use 'sections/about';
+@use 'sections/steps';
+@use 'sections/reviews';
+@use 'sections/price';
+@use 'sections/faq';
+@use 'sections/contact';

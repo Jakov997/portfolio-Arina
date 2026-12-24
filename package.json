@@ -1,0 +1,21 @@
+{
+  "name": "psychologist-landing",
+  "version": "1.0.0",
+  "description": "Лендинг психолога — HTML/SCSS/JS",
+  "scripts": {
+    "build:css": "sass src/scss/main.scss assets/css/style.min.css --style=compressed --no-source-map",
+    "build:js": "esbuild src/js/main.js --bundle --minify --format=iife --target=es2019 --outfile=assets/js/main.min.js",
+    "build": "npm run build:css && npm run build:js",
+    "watch:css": "sass src/scss/main.scss assets/css/style.min.css --style=compressed --watch",
+    "watch:js": "esbuild src/js/main.js --bundle --format=iife --target=es2019 --sourcemap --outfile=assets/js/main.min.js --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "sass": "^1.105.0",
+    "swiper": "^14.2.0"
+  },
+  "private": true
+}

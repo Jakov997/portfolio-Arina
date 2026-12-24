@@ -1,0 +1,178 @@
+@use '../abstracts' as *;
+
+// ---------- Button ----------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  // Variants
+  &--dark {
+    background: color('ink');
+    color: color('ivory');
+
+    @include hover {
+      background: color('olive-2');
+    }
+  }
+
+  &--outline {
+    border-color: color('ink');
+    color: color('ink');
+
+    @include hover {
+      background: color('ink');
+      color: color('ivory');
+    }
+  }
+
+  &--lime {
+    background: color('lime');
+    color: color('ink');
+    font-weight: 600;
+
+    @include hover {
+      background: color('lime-hover');
+    }
+  }
+
+  &--ghost-light {
+    border-color: color('olive-border');
+    color: color('ivory');
+
+    @include hover {
+      border-color: color('lime');
+      color: color('lime');
+    }
+  }
+
+  // Sizes
+  &--sm {
+    height: 46px;
+    padding: 0 18px;
+    font-size: 14px;
+
+    @include mq(lg) {
+      height: 48px;
+      padding: 0 20px;
+      font-size: 15px;
+    }
+  }
+
+  &--lg {
+    height: 56px;
+    font-size: 16px;
+
+    @include mq(md) {
+      height: 60px;
+      padding: 0 24px;
+    }
+
+    @include mq(lg) {
+      height: 64px;
+      padding: 0 28px;
+      font-size: 17px;
+    }
+  }
+
+  &--block {
+    width: 100%;
+
+    @include mq(lg) {
+      height: 56px;
+      font-size: 16px;
+    }
+  }
+
+  // Кнопка с круглой лаймовой иконкой справа (hero)
+  &--with-icon {
+    .btn__icon {
+      display: inline-flex;
+      color: color('lime');
+    }
+
+    @include mq(md) {
+      gap: 16px;
+      padding: 0 8px 0 26px;
+
+      .btn__icon {
+        @include circle(44px);
+        @include flex-center;
+        background: color('lime');
+        color: color('ink');
+
+        .icon {
+          width: 18px;
+          height: 18px;
+        }
+      }
+    }
+
+    @include mq(lg) {
+      gap: 20px;
+      padding: 0 10px 0 30px;
+    }
+  }
+}
+
+// ---------- Round icon button ----------
+.icon-btn {
+  @include circle(44px);
+  @include flex-center;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color .2s, color .2s, border-color .2s;
+
+  .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &--outline {
+    width: 48px;
+    height: 48px;
+    border: 1px solid color('line-2');
+    color: color('ink');
+
+    @include hover {
+      background: color('ink');
+      color: color('ivory');
+    }
+  }
+
+  &--outline-light {
+    border: 1px solid color('olive-border');
+    color: color('ivory');
+
+    @include hover {
+      border-color: color('lime');
+      color: color('lime');
+    }
+  }
+
+  &--lime {
+    background: color('lime');
+    color: color('ink');
+
+    @include hover {
+      background: color('lime-hover');
+    }
+  }
+}

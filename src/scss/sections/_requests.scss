@@ -1,0 +1,345 @@
+@use '../abstracts' as *;
+
+.requests {
+  padding: 64px 0 56px;
+
+  @include mq(md) {
+    padding: 80px 0 72px;
+  }
+
+  @include mq(lg) {
+    padding: 104px 0 96px;
+  }
+
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    @include mq(md) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 380px 240px 240px;
+      gap: 16px;
+    }
+
+    @include mq(lg) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: 260px 260px;
+      gap: 20px;
+    }
+  }
+
+  // мобильная карусель → на планшете/десктопе карточки становятся ячейками сетки
+  &__list {
+    @include h-scroll(12px, 20px);
+
+    @include mq(md) {
+      display: contents;
+    }
+  }
+}
+
+.request-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 250px;
+  height: 220px;
+  padding: 22px;
+  border: 1px solid color('line');
+  border-radius: 24px;
+  background: color('paper');
+  color: color('ink');
+  text-decoration: none;
+  transition: transform .3s $ease, box-shadow .3s $ease;
+
+  @include mq(md) {
+    width: auto;
+    height: auto;
+    padding: 28px;
+    border-radius: 28px;
+  }
+
+  @include mq(lg) {
+    padding: 30px;
+
+    @include hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(34, 38, 29, .08);
+    }
+  }
+
+  &__icon {
+    @include flex-center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: color('sage-soft');
+
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    &--peach {
+      background: color('peach');
+    }
+
+    @include mq(md) {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+
+      .icon {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    @include mq(lg) {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+
+      .icon {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  &__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    @include mq(md) {
+      gap: 8px;
+    }
+  }
+
+  &__title {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1;
+
+    @include mq(md) {
+      font-size: 30px;
+    }
+
+    @include mq(lg) {
+      font-size: 32px;
+    }
+
+    &--italic {
+      font-style: italic;
+      font-weight: 500;
+      font-size: 26px;
+      line-height: 1.05;
+
+      @include mq(md) {
+        font-size: 28px;
+      }
+
+      @include mq(lg) {
+        font-size: 30px;
+      }
+    }
+  }
+
+  &__text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: color('text-muted');
+
+    @include mq(md) {
+      font-size: 15px;
+    }
+  }
+
+  // ---------- Featured (Тревога) ----------
+  &--featured {
+    width: auto;
+    height: 400px;
+    padding: 26px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 28px;
+    background: color('lime');
+
+    @include mq(md) {
+      grid-column: span 2;
+      height: auto;
+      padding: 36px;
+      border-radius: 32px;
+    }
+
+    @include mq(lg) {
+      grid-row: span 2;
+      padding: 44px;
+
+      @include hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+
+    .request-card__body {
+      gap: 12px;
+
+      @include mq(md) {
+        gap: 14px;
+      }
+
+      @include mq(lg) {
+        gap: 18px;
+      }
+    }
+
+    .request-card__icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: color('ink');
+      color: color('lime');
+
+      .icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      @include mq(md) {
+        width: 56px;
+        height: 56px;
+        border-radius: 18px;
+
+        .icon {
+          width: 26px;
+          height: 26px;
+        }
+      }
+
+      @include mq(lg) {
+        width: 64px;
+        height: 64px;
+        border-radius: 20px;
+
+        .icon {
+          width: 28px;
+          height: 28px;
+        }
+      }
+    }
+
+    .request-card__title {
+      font-size: 42px;
+
+      @include mq(md) {
+        font-size: 52px;
+      }
+
+      @include mq(lg) {
+        font-size: 60px;
+      }
+    }
+
+    .request-card__text {
+      max-width: 460px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #2E3226;
+
+      @include mq(md) {
+        max-width: 480px;
+        font-size: 17px;
+      }
+
+      @include mq(lg) {
+        max-width: 460px;
+        font-size: 18px;
+      }
+    }
+  }
+
+  &__ripple {
+    @include ripple(280px, rgba(34, 38, 29, .12));
+    right: -90px;
+    top: -90px;
+
+    @include mq(md) {
+      width: 360px;
+      height: 360px;
+    }
+
+    @include mq(lg) {
+      width: 420px;
+      height: 420px;
+      right: -110px;
+      top: -110px;
+    }
+  }
+
+  &__top {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__tag {
+    display: none;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background: color('ink');
+    color: color('lime');
+    font-size: 13px;
+    font-weight: 500;
+
+    @include mq(md) {
+      display: block;
+    }
+  }
+
+  // ---------- CTA card ----------
+  &--cta {
+    border: 0;
+    background: color('olive');
+    color: color('ivory');
+
+    .request-card__text {
+      color: color('olive-text');
+    }
+  }
+
+  &__arrow {
+    @include circle(44px);
+    @include flex-center;
+    align-self: flex-end;
+    background: color('lime');
+    color: color('ink');
+
+    .icon {
+      width: 18px;
+      height: 18px;
+    }
+
+    @include mq(md) {
+      width: 48px;
+      height: 48px;
+
+      .icon {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    @include mq(lg) {
+      width: 52px;
+      height: 52px;
+    }
+  }
+}

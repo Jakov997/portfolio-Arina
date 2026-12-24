@@ -1,0 +1,235 @@
+@use '../abstracts' as *;
+
+.form {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 18px;
+  border-radius: 24px;
+  background: color('paper');
+  box-shadow: 0 20px 40px rgba(34, 38, 29, .12);
+
+  @include mq(md) {
+    gap: 18px;
+    padding: 32px;
+    border-radius: 28px;
+    box-shadow: 0 24px 50px rgba(34, 38, 29, .12);
+  }
+
+  @include mq(lg) {
+    gap: 20px;
+    padding: 36px;
+    border-radius: 32px;
+    box-shadow: 0 30px 60px rgba(34, 38, 29, .12);
+  }
+
+  &__title {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    @include mq(md) {
+      font-size: 21px;
+    }
+
+    @include mq(lg) {
+      font-size: 22px;
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @include mq(md) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @include mq(md) {
+      flex-direction: row;
+      gap: 24px;
+    }
+
+    @include mq(lg) {
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  &__submit {
+    height: 56px;
+    font-size: 16px;
+
+    @include mq(lg) {
+      height: 58px;
+    }
+  }
+
+  &__status {
+    font-size: 14px;
+    line-height: 1.5;
+
+    &:empty {
+      display: none;
+    }
+
+    &.is-error {
+      color: color('error');
+    }
+  }
+}
+
+// ---------- Field ----------
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  @include mq(md) {
+    gap: 8px;
+  }
+
+  &__label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #3E4235;
+  }
+
+  &__input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid color('line-2');
+    border-radius: 14px;
+    background: color('ivory');
+    font-size: 16px; // 16px — iOS не зумит при фокусе
+    color: color('ink');
+    transition: border-color .2s, box-shadow .2s;
+
+    &::placeholder {
+      color: #8C8F80;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: color('ink');
+      box-shadow: 0 0 0 3px rgba(225, 221, 120, .9);
+    }
+
+    &.is-invalid {
+      border-color: color('error');
+    }
+
+    @include mq(md) {
+      font-size: 15px;
+    }
+  }
+}
+
+// ---------- Radio pills ----------
+.pills {
+  legend {
+    margin-bottom: 8px;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    @include mq(lg) {
+      gap: 8px;
+    }
+  }
+}
+
+.pill {
+  position: relative;
+  cursor: pointer;
+
+  input {
+    @include visually-hidden;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid color('line-2');
+    border-radius: var(--radius-pill);
+    background: color('ivory');
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color .2s, color .2s, border-color .2s;
+
+    @include mq(md) {
+      padding: 0 16px;
+      font-size: 14px;
+    }
+
+    @include mq(lg) {
+      padding: 0 18px;
+    }
+  }
+
+  input:checked + span {
+    background: color('ink');
+    border-color: color('ink');
+    color: color('ivory');
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid color('ink');
+    outline-offset: 2px;
+  }
+
+  @include hover {
+    span {
+      border-color: color('ink');
+    }
+  }
+}
+
+// ---------- Checkbox ----------
+.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: color('text-muted');
+  cursor: pointer;
+
+  @include mq(md) {
+    align-items: center;
+    font-size: 14px;
+  }
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: color('ink');
+  }
+
+  a {
+    color: color('ink');
+  }
+
+  &.is-invalid {
+    color: color('error');
+  }
+}

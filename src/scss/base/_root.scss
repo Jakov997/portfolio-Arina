@@ -1,0 +1,21 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+:root {
+  @each $name, $value in $colors {
+    --c-#{$name}: #{$value};
+  }
+
+  --font-sans: #{$font-sans};
+  --font-serif: #{$font-serif};
+  --gutter: #{map.get($gutter, 'sm')};
+  --radius-pill: 999px;
+
+  @include mq(md) {
+    --gutter: #{map.get($gutter, 'md')};
+  }
+
+  @include mq(lg) {
+    --gutter: #{map.get($gutter, 'lg')};
+  }
+}

@@ -1,0 +1,78 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// Media query: @include mq(md) { ... }  →  min-width
+@mixin mq($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// Only below a breakpoint: @include mq-down(lg) { ... }
+@mixin mq-down($bp) {
+  @media (max-width: (map.get($breakpoints, $bp) - .02px)) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin circle($size) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Горизонтальный скролл-ряд со снапом (мобильные карусели без JS)
+@mixin h-scroll($gap: 12px, $bleed: 20px) {
+  display: flex;
+  gap: $gap;
+  margin-inline: -$bleed;
+  padding-inline: $bleed;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: $bleed;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > * {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+}
+
+// Декоративная "рябь" — положение/размер задаются снаружи
+@mixin ripple($size, $color) {
+  width: $size;
+  height: $size;
+  color: $color;
+}

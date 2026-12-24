@@ -1,0 +1,310 @@
+@use '../abstracts' as *;
+
+.reviews {
+  padding: 64px 0;
+  background: color('olive');
+  color: color('ivory');
+
+  @include mq(md) {
+    padding: 80px 0;
+  }
+
+  @include mq(lg) {
+    padding: 104px 0;
+  }
+
+  .section-title em {
+    color: color('lime');
+  }
+
+  &__head {
+    margin-bottom: 24px;
+
+    @include mq(md) {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+
+    @include mq(lg) {
+      margin-bottom: 48px;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    @include mq(md) {
+      gap: 16px;
+    }
+
+    @include mq(lg) {
+      flex-direction: row;
+      gap: 20px;
+      height: 410px;
+    }
+  }
+
+  &__slider {
+    width: 100%;
+    margin: 0;
+    border-radius: 26px;
+
+    @include mq(md) {
+      border-radius: 32px;
+    }
+
+    @include mq(lg) {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+    }
+
+    .swiper-slide {
+      height: auto;
+    }
+  }
+
+  &__aside {
+    @include h-scroll(12px, 20px);
+
+    @include mq(md) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    @include mq(lg) {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 440px;
+      flex-shrink: 0;
+    }
+  }
+}
+
+// ---------- Review (slide) ----------
+.review {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding: 26px 22px;
+  border-radius: 26px;
+  background: color('olive-2');
+
+  @include mq(md) {
+    gap: 32px;
+    padding: 40px;
+    border-radius: 32px;
+  }
+
+  @include mq(lg) {
+    justify-content: space-between;
+    padding: 48px;
+  }
+
+  &__quote-icon {
+    width: 44px;
+    height: 36px;
+    color: color('lime');
+    opacity: .9;
+
+    @include mq(md) {
+      position: absolute;
+      right: 36px;
+      top: 34px;
+      width: 72px;
+      height: 58px;
+    }
+
+    @include mq(lg) {
+      right: 48px;
+      top: 44px;
+      width: 88px;
+      height: 72px;
+    }
+  }
+
+  &__text {
+    position: relative;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.25;
+
+    @include mq(md) {
+      max-width: 520px;
+      font-size: 32px;
+      line-height: 1.22;
+    }
+
+    @include mq(lg) {
+      max-width: 600px;
+      font-size: 38px;
+      line-height: 1.2;
+    }
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    @include mq(md) {
+      gap: 14px;
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+      }
+    }
+
+    @include mq(lg) {
+      gap: 16px;
+
+      .avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 20px;
+      }
+    }
+  }
+
+  &__name {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+
+    @include mq(md) {
+      font-size: 17px;
+    }
+
+    @include mq(lg) {
+      font-size: 18px;
+    }
+  }
+
+  &__meta {
+    display: block;
+    font-size: 13px;
+    color: color('olive-muted');
+
+    @include mq(md) {
+      font-size: 14px;
+    }
+
+    @include mq(lg) {
+      font-size: 15px;
+    }
+  }
+}
+
+// ---------- Preview cards (next reviews) ----------
+.review-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  width: 280px;
+  height: 220px;
+  padding: 22px;
+  border-radius: 24px;
+  color: color('ink');
+  text-align: left;
+  transition: transform .3s $ease;
+
+  @include mq(md) {
+    width: auto;
+    height: auto;
+    gap: 20px;
+    padding: 28px;
+    border-radius: 26px;
+  }
+
+  @include mq(lg) {
+    flex: 1;
+    gap: 16px;
+    padding: 32px;
+    border-radius: 28px;
+
+    @include hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  &--light {
+    background: color('ivory');
+  }
+
+  &--lime {
+    background: color('lime');
+  }
+
+  &__text {
+    font-size: 15px;
+    line-height: 1.55;
+
+    @include mq(md) {
+      font-size: 16px;
+    }
+
+    @include mq(lg) {
+      font-size: 17px;
+    }
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      font-size: 14px;
+    }
+
+    @include mq(md) {
+      gap: 12px;
+
+      .avatar {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+      }
+    }
+
+    @include mq(lg) {
+      .avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+    }
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 600;
+
+    @include mq(md) {
+      font-size: 15px;
+    }
+
+    @include mq(lg) {
+      font-size: 16px;
+    }
+  }
+}

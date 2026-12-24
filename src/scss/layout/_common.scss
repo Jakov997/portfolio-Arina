@@ -1,0 +1,94 @@
+@use '../abstracts' as *;
+
+.container {
+  width: 100%;
+  max-width: calc(#{$container-max} + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+// Заголовок секции: крупный сериф + курсивный акцент
+.section-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 38px;
+  line-height: 1.04;
+  letter-spacing: -.5px;
+
+  em {
+    color: color('accent');
+  }
+
+  @include mq(md) {
+    font-size: 50px;
+    line-height: 1.02;
+    letter-spacing: -.8px;
+  }
+
+  @include mq(lg) {
+    font-size: 60px;
+    letter-spacing: -1px;
+  }
+}
+
+.section-lead {
+  font-size: 15px;
+  line-height: 1.6;
+  color: color('text-muted');
+
+  @include mq(md) {
+    font-size: 16px;
+    max-width: 560px;
+  }
+
+  @include mq(lg) {
+    font-size: 17px;
+  }
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 28px;
+
+  @include mq(md) {
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  @include mq(lg) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+    margin-bottom: 48px;
+
+    .section-lead {
+      width: 380px;
+      flex-shrink: 0;
+    }
+  }
+
+  &--center {
+    align-items: center;
+    text-align: center;
+
+    @include mq(lg) {
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 56px;
+
+      .section-lead {
+        width: auto;
+      }
+    }
+  }
+}
+
+// Ниже первого экрана браузер может отложить рендер секций
+.section--lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
